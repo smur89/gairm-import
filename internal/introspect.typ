@@ -100,7 +100,9 @@
   let head = _suffix(sub)
   if head == none {
     (label: label + mark + after, head: none, block: sub)
-  } else { (label: label + after, head: head + mark, block: sub) }
+  } else {
+    (label: label + after, head: head + mark, block: sub)
+  }
 }
 
 // Recursive pretty-printer. `indent` prefixes every line at this
@@ -112,7 +114,9 @@
     let r = _row("", schema)
     let line = (
       r.label
-        + if "text" in r { " " + r.text } else if r.head != none {
+        + if "text" in r {
+          " " + r.text
+        } else if r.head != none {
           " " + r.head
         }
     ).trim(at: start)
@@ -141,7 +145,9 @@
       .filter(k => k not in schema.shape)
       .map(k => (k, additional, _key-label(k) + "*"))
     for (k, sub, label) in (fields + undeclared).sorted(key: c => c.at(0)) {
-      rows.push(if sub == true { (label: label, text: "unknown") } else {
+      rows.push(if sub == true {
+        (label: label, text: "unknown")
+      } else {
         _row(label, sub)
       })
     }
@@ -155,7 +161,9 @@
     for (_, sub, label) in children { rows.push(_row(label, sub)) }
   }
   let aligned = rows.filter(r => "text" in r or r.head != none)
-  let col = if aligned == () { 0 } else {
+  let col = if aligned == () {
+    0
+  } else {
     calc.max(..aligned.map(r => _width(r.label))) + 2
   }
   // A loop, not a map: a closure would cost a call frame per level,
@@ -165,7 +173,9 @@
     lines.push(if "text" in r {
       indent + _pad-right(r.label, col) + r.text
     } else {
-      let head = if r.head == none { r.label } else {
+      let head = if r.head == none {
+        r.label
+      } else {
         _pad-right(r.label, col) + r.head
       }
       indent + head + ":\n" + _describe(r.block, indent + "  ")
@@ -223,10 +233,14 @@
   )
 } else if type(query) == function {
   let c = _constructor(query)
-  if c == none { (kind: none, name: repr(query)) } else {
+  if c == none {
+    (kind: none, name: repr(query))
+  } else {
     (kind: c.kind, test: c.test, name: repr(query))
   }
-} else { (kind: none, name: repr(query)) }
+} else {
+  (kind: none, name: repr(query))
+}
 
 /// Lists the schema path of every node in `schema` that matches `query`,
 /// including inside union and `not` members and a conditional's

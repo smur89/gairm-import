@@ -59,15 +59,23 @@
   ) {
     let (additional: _, ..rest) = node
     rest
-  } else { node }
+  } else {
+    node
+  }
   _require-schema(node, who)
   _rebuilt(node, who)
 }
 
 // What an argument is, for the order panic below.
-#let _what(x) = if _has-kind(x) { "a schema" } else if _is-path(x) {
+#let _what(x) = if _has-kind(x) {
+  "a schema"
+} else if _is-path(x) {
   "a path"
-} else if x == none { "none" } else { _a(str(type(x))) }
+} else if x == none {
+  "none"
+} else {
+  _a(str(type(x)))
+}
 
 // The schema and the path of a schema-get / schema-put / schema-update
 // call. Given a schema first, the path is checked as the edits check
@@ -330,7 +338,9 @@
             )
           } else if key == "additionalProperties" and _is-map(parent) {
             " To drop the additional schema, use schema-update on the object: o => (..o, additional: none)."
-          } else { "" },
+          } else {
+            ""
+          },
       )
     }
     let shape = parent.shape

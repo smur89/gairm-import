@@ -58,10 +58,14 @@
   let keys = raw.keys().filter(k => _role-of(k) != "annotation")
   (
     "got one with no "
-      + if "properties" in raw { "\"type\": \"object\"" } else {
+      + if "properties" in raw {
+        "\"type\": \"object\""
+      } else {
         "\"type\": \"object\" or \"properties\""
       }
-      + if keys == () { " and no keywords" } else {
+      + if keys == () {
+        " and no keywords"
+      } else {
         ", only " + keys.map(_json).join(", ")
       }
   )

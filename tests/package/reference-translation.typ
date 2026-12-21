@@ -93,7 +93,11 @@
   let f = js.at("format", default: none)
   if type(f) == str and f not in checked { let _ = js.remove("format") }
   js
-} else if type(js) == array { js.map(drop-formats) } else { js }
+} else if type(js) == array {
+  js.map(drop-formats)
+} else {
+  js
+}
 #assert.eq(
   schema-from-json-schema(drop-formats((
     type: "object",

@@ -102,7 +102,9 @@
 // a problem a constructor's check words for its argument.
 #let _as-field(p) = if p != none and p.at("arg", default: none) != none {
   (..p, arg: "field " + repr(p.arg))
-} else { p }
+} else {
+  p
+}
 
 // The problem (error.typ) with object()'s `required-keys`,
 // `dependent-required` and `additional` arguments, or none, which
@@ -199,9 +201,13 @@
     searchable: searchable,
     children: children,
     with-child: with-child,
-    suffix: if suffix != auto { suffix } else if with-child == none {
+    suffix: if suffix != auto {
+      suffix
+    } else if with-child == none {
       s => s.kind
-    } else { s => none },
+    } else {
+      s => none
+    },
     inline: inline,
     shorthand: shorthand,
     bad-segment: bad-segment,
@@ -353,12 +359,16 @@
       // Shadowed by a literal "additionalProperties" field, the
       // additional schema has no path segment (none): describe-schema
       // still draws it, but no path leads to it.
-      let seg = if "additionalProperties" in s.shape { none } else {
+      let seg = if "additionalProperties" in s.shape {
+        none
+      } else {
         "additionalProperties"
       }
       if type(additional) == dictionary {
         fields + ((seg, additional, "*"),)
-      } else { fields }
+      } else {
+        fields
+      }
     },
     // As given: a schema edit rebuilds it through object()
     // (traverse.typ), which sits above this registry.
@@ -367,7 +377,9 @@
       let shape = s.shape
       shape.insert(seg, sub)
       (..s, shape: shape)
-    } else { (..s, additional: sub) },
+    } else {
+      (..s, additional: sub)
+    },
     bad-segment: (s, seg) => if seg == "additionalProperties" {
       (
         message: "path segment \"additionalProperties\" needs the "
@@ -389,7 +401,9 @@
             " A schema path enters a field by its bare name, with no \"properties\" segment."
           } else if _is-map(s) {
             " \"additionalProperties\" enters the schema for other keys."
-          } else { "" },
+          } else {
+            ""
+          },
       )
     },
   ),

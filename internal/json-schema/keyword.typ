@@ -47,11 +47,15 @@
   if p.entry != none and type(raw) == dictionary {
     raw = raw.at(p.entry, default: (:))
   }
-  let p = if keyword not in node { p } else if p.got == repr(raw) {
+  let p = if keyword not in node {
+    p
+  } else if p.got == repr(raw) {
     (..p, got: _json(raw))
   } else if p.got == _type-name-of(raw) {
     (..p, got: _json-type-name(raw))
-  } else { p }
+  } else {
+    p
+  }
   _bail(ctx, _worded(p, _json(keyword)))
 }
 

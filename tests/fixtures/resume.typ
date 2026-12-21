@@ -17,7 +17,11 @@
     js.additionalProperties = false
   }
   js
-} else if type(js) == array { js.map(_close) } else { js }
+} else if type(js) == array {
+  js.map(_close)
+} else {
+  js
+}
 
 #let _strict-json = {
   let js = _close(json("jsonresume-schema.json"))

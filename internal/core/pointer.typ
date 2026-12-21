@@ -61,7 +61,9 @@
     )
 ) {
   int(token)
-} else { token }
+} else {
+  token
+}
 
 // The path a pointer starting with "/" names, as `(path, bad)`: `bad`
 // is the first token with an escape RFC 6901 does not define (and
@@ -144,21 +146,39 @@
 // a `%` is not followed by two hex digits or the bytes are not
 // well-formed UTF-8 (RFC 3629).
 #let _hex-digits = "0123456789abcdef"
-#let _utf8-length(lead) = if lead < 0x80 { 1 } else if (
+#let _utf8-length(lead) = if lead < 0x80 {
+  1
+} else if (
   lead >= 0xC2 and lead < 0xE0
-) { 2 } else if lead >= 0xE0 and lead < 0xF0 { 3 } else if (
+) {
+  2
+} else if lead >= 0xE0 and lead < 0xF0 {
+  3
+} else if (
   lead >= 0xF0 and lead < 0xF5
-) { 4 }
+) {
+  4
+}
 // The range a lead byte's second byte must fall in (RFC 3629 §4), as
 // (low, high) inclusive: these leads narrow 0x80–0xBF to rule out an
 // overlong encoding (E0, F0), a UTF-16 surrogate (ED) or a code point
 // past U+10FFFF (F4), which `str(bytes(…))` would reject with a raw
 // Typst error.
-#let _second-byte-range(lead) = if lead == 0xE0 { (0xA0, 0xBF) } else if (
+#let _second-byte-range(lead) = if lead == 0xE0 {
+  (0xA0, 0xBF)
+} else if (
   lead == 0xED
-) { (0x80, 0x9F) } else if lead == 0xF0 { (0x90, 0xBF) } else if (
+) {
+  (0x80, 0x9F)
+} else if lead == 0xF0 {
+  (0x90, 0xBF)
+} else if (
   lead == 0xF4
-) { (0x80, 0x8F) } else { (0x80, 0xBF) }
+) {
+  (0x80, 0x8F)
+} else {
+  (0x80, 0xBF)
+}
 #let _percent-decode(s) = {
   if "%" not in s { return s }
   let parts = s.split("%")
@@ -194,7 +214,9 @@
   let at = doc
   for seg in path {
     let key = if type(at) == dictionary { str(seg) } else { seg }
-    let found = if type(at) == dictionary { key in at } else {
+    let found = if type(at) == dictionary {
+      key in at
+    } else {
       type(at) == array and type(seg) == int and seg < at.len()
     }
     if not found { return (value: none, missing: seg) }

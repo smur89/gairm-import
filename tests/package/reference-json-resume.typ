@@ -15,7 +15,11 @@
     js.additionalProperties = false
   }
   js
-} else if type(js) == array { js.map(close) } else { js }
+} else if type(js) == array {
+  js.map(close)
+} else {
+  js
+}
 
 #let strict-json = {
   let js = close(json(schema-file))
