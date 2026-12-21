@@ -17,7 +17,9 @@
     "string (" + node.format + ")"
   } else if node.kind == "enum" {
     "enum (" + node.values.map(_json).join(", ") + ")"
-  } else { node.kind }
+  } else {
+    node.kind
+  }
 }
 
 // A member's kind as union and `not` errors name it. A conditional
@@ -31,7 +33,9 @@
   let kinds = ("then", "otherwise").map(b => if b in member {
     _reported-kind(member.at(b))
   })
-  if none not in kinds and kinds.dedup().len() == 1 { kinds.first() } else {
+  if none not in kinds and kinds.dedup().len() == 1 {
+    kinds.first()
+  } else {
     "conditional"
   }
 } else {
@@ -136,7 +140,9 @@
       let suggestion = if suggest { _closest-match(key, schema.shape.keys()) }
       let tail = if suggestion != none {
         "Did you mean " + repr(suggestion) + "?"
-      } else { valid }
+      } else {
+        valid
+      }
       errors += _error(
         ctx.path + (key,),
         "unknown-key",
@@ -243,7 +249,9 @@
   if claimed.len() == 1 { return claimed.first() }
   let modelled = claimed.find(r => r.fatal == none)
   // When members take the value's type, coerce names the value, not it.
-  let (model, fatal) = if modelled != none { (modelled.value, none) } else {
+  let (model, fatal) = if modelled != none {
+    (modelled.value, none)
+  } else {
     (
       value,
       (
@@ -298,7 +306,9 @@
         + _reported-kind(schema.member)
         + " schema.",
     )
-  } else { () }
+  } else {
+    ()
+  }
   (errors: errors, value: value, fatal: none)
 }
 

@@ -108,7 +108,9 @@
           + _json(js)
           + if type(js) == bool {
             ". Boolean schemas (true / false) are out of scope."
-          } else { "." },
+          } else {
+            "."
+          },
       )
     }
     _check-keywords(js, ctx)
@@ -199,7 +201,9 @@
       what
         + if type(parsed) == bool {
           ". Boolean schemas (true / false) are out of scope."
-        } else { "." },
+        } else {
+          "."
+        },
     )
   }
   _translate(parsed, (root: parsed, seen: (), at: "", open-objects: false))

@@ -106,7 +106,11 @@
     if ctx.open-objects { true } else { none }
   } else {
     let ap = js.at("additionalProperties")
-    if ap == false { none } else if ap == true { true } else if (
+    if ap == false {
+      none
+    } else if ap == true {
+      true
+    } else if (
       type(ap) == dictionary
     ) {
       // A schema that takes any value (`{}`) is `true`, so the two

@@ -129,7 +129,9 @@
   let pos = values.pos()
   let values = if pos.len() == 1 and type(pos.first()) == array {
     pos.first()
-  } else { pos }
+  } else {
+    pos
+  }
   // An empty enum takes nothing, so every value would fail it.
   if values == () {
     _fail("enum-of()", _problem("values", "a non-empty array", "()"))
@@ -177,7 +179,9 @@
 
 /// A check that only gates on the value's Typst type.
 #let _typed-check(types, expected) = (schema, value, ctx) => {
-  if type(value) in types { _pass(value) } else {
+  if type(value) in types {
+    _pass(value)
+  } else {
     _type-miss(ctx.path, expected, value)
   }
 }
@@ -221,7 +225,9 @@
 // An absent value never reaches a check, so a null arrives here only
 // in strict-null mode, where it is this kind's one value. Every other
 // check rejects a null with `type` ("got null") at its type gate.
-#let _null-check(schema, value, ctx) = if value == none { _pass(value) } else {
+#let _null-check(schema, value, ctx) = if value == none {
+  _pass(value)
+} else {
   _type-miss(ctx.path, "null", value)
 }
 
@@ -238,7 +244,9 @@
       expected: expected,
       got: value,
     )
-  } else { () }
+  } else {
+    ()
+  }
 }
 
 // The check of a string with no format: the type gate, then the node's

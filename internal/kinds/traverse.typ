@@ -19,7 +19,9 @@
   type(seg) == int and seg >= 0 and kind == "object"
 ) {
   str(seg)
-} else { seg }
+} else {
+  seg
+}
 
 // Past that, segments match by type as well as value, so `1.0` or `"0"`
 // names no union member. A bad segment panics naming `who`, the public

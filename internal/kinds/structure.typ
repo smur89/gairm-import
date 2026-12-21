@@ -85,7 +85,9 @@
       )
     } else if type(node) == function {
       (repr(node), " Call it: " + repr(node) + "().")
-    } else { (repr(node), _schema-hint) }
+    } else {
+      (repr(node), _schema-hint)
+    }
     return (path: (), problem: _problem(none, "a schema", got, hint: hint))
   }
   let d = _kinds.at(kind)
@@ -218,7 +220,9 @@
   let pos = args.pos()
   let members = if pos.len() == 1 and type(pos.first()) == array {
     pos.first()
-  } else { pos }
+  } else {
+    pos
+  }
   if members.len() == 0 {
     _fail(fn-name, _problem("members", "a non-empty array of schemas", "()"))
   }
@@ -428,7 +432,9 @@
 // other node as it is.
 #let _rebuilt(node, who) = if _is-object(node) {
   _object-with(node, who: who)
-} else { node }
+} else {
+  node
+}
 
 // `required-keys` kwarg for symmetry with `object` — required keys
 // on a pure map are still meaningful ("the document must contain
