@@ -25,7 +25,7 @@ env:
   # proposes bumps (see .github/renovate.json5); reformat and update the
   # hash in the same PR.
   # renovate: datasource=github-releases depName=typstyle-rs/typstyle
-  TYPSTYLE_VERSION: v0.15.3
+  TYPSTYLE_VERSION: v0.15.4
   TYPSTYLE_SHA256: dee2de93d6218de1fb9f071edebab2e1fb7c33bf92dfde5008f56ee3126f5143
 
 # An explicit `bash` adds `-o pipefail`, so a failure on the left of a
