@@ -130,7 +130,9 @@
     if k not in js {
       // With no branch, the siblings alone: `{type: "object"}` bails
       // as an open object, as it does anywhere.
-      if base != none { parts.insert(arg, base) } else if typed {
+      if base != none {
+        parts.insert(arg, base)
+      } else if typed {
         parts.insert(arg, recur(siblings, ctx))
       }
       continue

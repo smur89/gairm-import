@@ -215,7 +215,9 @@
   let base = (kind: "string")
   if format != none { base.format = format }
   if pattern != none {
-    base.pattern = if type(pattern) == regex { pattern } else {
+    base.pattern = if type(pattern) == regex {
+      pattern
+    } else {
       regex(pattern)
     }
   }
@@ -283,7 +285,9 @@
       expected: row.expected,
       got: value,
     )
-  } else { () }
+  } else {
+    ()
+  }
   (
     errors: errors + _pattern-errors(schema, value, ctx.path),
     value: value,

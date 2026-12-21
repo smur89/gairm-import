@@ -100,15 +100,21 @@
 #let _float-exact = calc.pow(2, 53)
 // An int or decimal a float can't stand in for exactly, as a decimal,
 // or none: a decimal always, an int only past 2^53.
-#let _unfloatable(v) = if type(v) == decimal { v } else if (
+#let _unfloatable(v) = if type(v) == decimal {
+  v
+} else if (
   type(v) == int and (v > _float-exact or v < -_float-exact)
-) { decimal(v) }
+) {
+  decimal(v)
+}
 #let _compare(a, op, b) = {
   let (m, o, c) = if type(b) == float and _unfloatable(a) != none {
     _decimal-against(_unfloatable(a), op, b)
   } else if type(a) == float and _unfloatable(b) != none {
     _decimal-against(_unfloatable(b), _mirror.at(op), a)
-  } else { (a, op, b) }
+  } else {
+    (a, op, b)
+  }
   (_holds.at(o))(m, c)
 }
 
@@ -119,9 +125,15 @@
 #let _comparable(v) = if type(v) == float {
   let d = _as-decimal(v)
   if d == none { v } else { d }
-} else if type(v) == array { v.map(_comparable) } else if (
+} else if type(v) == array {
+  v.map(_comparable)
+} else if (
   type(v) == dictionary
-) { v.pairs().map(((k, x)) => (k, _comparable(x))).to-dict() } else { v }
+) {
+  v.pairs().map(((k, x)) => (k, _comparable(x))).to-dict()
+} else {
+  v
+}
 
 // A value and a multiple that are each an int, a decimal or a float a
 // decimal can hold compare exactly, as decimals: calc.rem(0.3, 0.1) is
@@ -134,7 +146,9 @@
 #let _exact(v) = if type(v) == float { _as-decimal(v) } else { v }
 #let _multiple-test(mult, value) = {
   let (m, v) = (_exact(mult), _exact(value))
-  let off = if m != none and v != none { calc.rem(v, m) != 0 } else {
+  let off = if m != none and v != none {
+    calc.rem(v, m) != 0
+  } else {
     let q = float(value) / float(mult)
     (
       q.is-infinite() or calc.abs(q - calc.round(q)) > 1e-9 * calc.abs(q)
@@ -164,7 +178,9 @@
   // where a float may equal an int or a decimal.
   let vals = kept.map(((_, v)) => v)
   let (i, j) = if vals.all(v => type(v) in (str, int)) {
-    let keys = if vals.all(v => type(v) == str) { vals } else {
+    let keys = if vals.all(v => type(v) == str) {
+      vals
+    } else {
       vals.map(repr)
     }
     let later = (:)
@@ -178,7 +194,9 @@
   } else {
     let vals = vals.map(_comparable)
     let i = range(vals.len()).find(i => vals.slice(i + 1).contains(vals.at(i)))
-    if i == none { (none, none) } else {
+    if i == none {
+      (none, none)
+    } else {
       (i, i + 1 + vals.slice(i + 1).position(v => v == vals.at(i)))
     }
   }
@@ -326,7 +344,11 @@
 #let _int-min = -_int-max - 1
 #let _step(v, d) = if (
   type(v) == int and ((d > 0 and v == _int-max) or (d < 0 and v == _int-min))
-) { float(v) + d } else { v + d }
+) {
+  float(v) + d
+} else {
+  v + d
+}
 
 // The nearest whole number a bound of each `op` lets through.
 #let _whole-bound = (
@@ -362,7 +384,11 @@
     // The bounds may mix floats and decimals, which don't sort together.
     found.fold(none, (acc, p) => if (
       acc == none or _compare(p.at(1), pick, acc.at(1))
-    ) { p } else { acc })
+    ) {
+      p
+    } else {
+      acc
+    })
   }
   // The largest lower bound, the last in row order on a tie, and the
   // smallest upper one, the first.
@@ -418,8 +444,12 @@
     let (lower, upper) = (clash.lower, clash.upper).map(named)
     if clash.strict {
       lower + " and " + upper + " leave no satisfying value."
-    } else { lower + " > " + upper + " is unsatisfiable." }
-  } else if past != none { named(past.field) + " leaves no finite number." }
+    } else {
+      lower + " > " + upper + " is unsatisfiable."
+    }
+  } else if past != none {
+    named(past.field) + " leaves no finite number."
+  }
   let gap = if clash == none { _integer-gap(node) }
   (
     problem: if message != none { (message: message) },

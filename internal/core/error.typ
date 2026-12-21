@@ -54,9 +54,13 @@
 /// U+2212, a float in its shortest form (`1e300`, not 301 digits), and
 /// a NaN or an infinity as JavaScript writes it, not as `float.nan`.
 #let _num(v) = if type(v) == float {
-  if v.is-nan() { "NaN" } else if v.is-infinite() {
+  if v.is-nan() {
+    "NaN"
+  } else if v.is-infinite() {
     if v > 0 { "Infinity" } else { "-Infinity" }
-  } else { repr(v) }
+  } else {
+    repr(v)
+  }
 } else {
   str(v).replace("\u{2212}", "-")
 }
@@ -78,9 +82,13 @@
 /// `v` as JSON writes it, so a message quotes a value in the syntax of
 /// the data it came from: `[1]`, `null`, `{"type": "string"}`. A value
 /// JSON has no syntax for (a regex, a datetime) keeps its repr.
-#let _json(v) = if v == none { "null" } else if type(v) == bool {
+#let _json(v) = if v == none {
+  "null"
+} else if type(v) == bool {
   if v { "true" } else { "false" }
-} else if type(v) in (int, float, decimal) { _num(v) } else if (
+} else if type(v) in (int, float, decimal) {
+  _num(v)
+} else if (
   type(v) == str
 ) {
   (
@@ -102,7 +110,9 @@
         .join(", ", default: "")
       + "}"
   )
-} else { repr(v) }
+} else {
+  repr(v)
+}
 
 // A key that reads unambiguously after a dot: a letter or `_`, then
 // letters, digits, `_` and `-`.
@@ -110,7 +120,9 @@
 
 /// `key` as a label shows it: as written when it reads unambiguously,
 /// quoted otherwise, so an empty or dotted key is still visible.
-#let _key-label(key) = if key.match(_plain-key) != none { key } else {
+#let _key-label(key) = if key.match(_plain-key) != none {
+  key
+} else {
   repr(key)
 }
 
@@ -139,9 +151,17 @@
   parts
     .enumerate()
     .map(((i, part)) => {
-      if type(part) == int { "[" + _num(part) + "]" } else if (
+      if type(part) == int {
+        "[" + _num(part) + "]"
+      } else if (
         part.match(_plain-key) == none
-      ) { "[" + repr(part) + "]" } else if i == 0 { part } else { "." + part }
+      ) {
+        "[" + repr(part) + "]"
+      } else if i == 0 {
+        part
+      } else {
+        "." + part
+      }
     })
     .join("")
 }
@@ -174,7 +194,9 @@
 /// A JSON type name per value, with int, float and decimal as the one
 /// number type JSON has.
 #let _json-type-name(value) = {
-  if type(value) in (int, float, decimal) { "number" } else {
+  if type(value) in (int, float, decimal) {
+    "number"
+  } else {
     _type-name-of(value)
   }
 }
@@ -203,7 +225,9 @@
 /// name.
 #let _shown(value) = if type(value) in (int, float, decimal, str, bool) {
   _json(value)
-} else { _type-name-of(value) }
+} else {
+  _type-name-of(value)
+}
 
 /// What `coerce` panics with where a value leaves no sound model, at
 /// data path `path`. `expected` is the noun phrase ("a string", "an
@@ -350,7 +374,9 @@
     let best = far
     for t in range(w) {
       let j = i - limit + t
-      let d = if j < 0 or j > n { far } else if j == 0 {
+      let d = if j < 0 or j > n {
+        far
+      } else if j == 0 {
         calc.min(i, far)
       } else {
         let cost = if ac.at(i - 1) == bc.at(j - 1) { 0 } else { 1 }

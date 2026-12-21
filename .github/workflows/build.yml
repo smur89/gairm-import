@@ -26,7 +26,7 @@ env:
   # hash in the same PR.
   # renovate: datasource=github-releases depName=typstyle-rs/typstyle
   TYPSTYLE_VERSION: v0.15.4
-  TYPSTYLE_SHA256: dee2de93d6218de1fb9f071edebab2e1fb7c33bf92dfde5008f56ee3126f5143
+  TYPSTYLE_SHA256: 3a07eccb9e7153354015b13911a50cbcc07c2b10afaf753e1f41e54076793537
 
 # An explicit `bash` adds `-o pipefail`, so a failure on the left of a
 # pipe (`curl | tar`, `gh pr create | tail`) fails the step.
